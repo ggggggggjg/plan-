@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الوصول إلى 45 كجم</title>
+<style>
+body{margin:0;font-family:Tahoma;background:linear-gradient(135deg,#0f172a,#1e1b4b,#111827);color:#fff}
+header{padding:60px 20px;text-align:center}
+h1{font-size:48px;margin:0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{padding:12px 18px;border:none;border-radius:12px;background:#7c3aed;color:#fff;cursor:pointer}
+.page{display:none;max-width:1100px;margin:auto;padding:20px}
+.active{display:block}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:20px;border-radius:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.stat{text-align:center;background:#111827;padding:20px;border-radius:15px}
+.progress{height:26px;background:#334155;border-radius:999px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ec4899,#8b5cf6)}
+.task{padding:8px}
+.quote{font-size:24px;text-align:center;padding:25px}
+input{padding:10px;border-radius:10px;border:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💖 رحلة الرشاقة والإنجاز 💖</h1>
+<p>هدف الوصول من 50.6 كجم إلى 45 كجم</p>
+<nav>
+<button onclick="show('dashboard')">لوحة التقدم</button>
+<button onclick="show('diet')">النظام الغذائي</button>
+<button onclick="show('workout')">التمارين</button>
+<button onclick="show('tasks')">المهام اليومية</button>
+</nav>
+</header>
+
+<section id="dashboard" class="page active">
+<div class="grid">
+<div class="stat"><h2>50.6</h2><p>الوزن الحالي</p></div>
+<div class="stat"><h2>45</h2><p>الهدف</p></div>
+<div class="stat"><h2>65-80g</h2><p>البروتين</p></div>
+<div class="stat"><h2>2-2.5L</h2><p>المياه</p></div>
+</div>
+
+<div class="card">
+<h2>تحديث الوزن</h2>
+<input id="weight" type="number" step="0.1" placeholder="أدخلي الوزن الحالي">
+<button onclick="saveWeight()">حفظ</button>
+<p id="weightText"></p>
+<div class="progress"><div id="bar" class="bar"></div></div>
+</div>
+
+<div class="card quote" id="quote"></div>
+</section>
+
+<section id="diet" class="page">
+<div class="card">
+<h2>🥗 النظام الغذائي</h2>
+<ul>
+<li>الفطار: زبادي + تفاحة أو موزة</li>
+<li>الغداء: قطعة صدر فراخ متوسطة + سلطة كبيرة + 4-5 ملاعق أرز</li>
+<li>سناك: تفاحة أو برتقالة</li>
+<li>العشاء: زبادي أو تونة مع سلطة</li>
+<li>المياه: 2 - 2.5 لتر يومياً</li>
+</ul>
+</div>
+</section>
+
+<section id="workout" class="page">
+<div class="card">
+<h2>🏠 تمارين المنزل</h2>
+<ul>
+<li>20 Squats</li>
+<li>15 Glute Bridges</li>
+<li>12 Lunges لكل رجل</li>
+<li>20 Jumping Jacks</li>
+<li>30 ثانية Plank</li>
+<li>3 جولات</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🔥 الكارديو</h2>
+<ul>
+<li>المشي في المكان 20 دقيقة</li>
+<li>نط الحبل 10 دقائق</li>
+<li>High Knees 3 × 30 ثانية</li>
+<li>طلوع السلم 10 دقائق</li>
+</ul>
+</div>
+</section>
+
+<section id="tasks" class="page">
+<div class="card">
+<h2>✅ مهام اليوم</h2>
+<div id="tasksContainer"></div>
+<p>إنجاز اليوم: <span id="dailyPercent">0%</span></p>
+</div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+const quotes=[
+"كل يوم تلتزمي فيه هو انتصار جديد 💖",
+"أنتِ أقرب لهدفك من أمس 🌷",
+"القوة ليست في السرعة بل في الاستمرار ✨",
+"جسمك يستحق العناية والحب 🤍",
+"خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً 💪",
+"النجاح يبدأ بقرار ثم التزام 🌸",
+"كل تمرين يقربك من النسخة التي تريدينها 🌟"
+];
+
+const day=new Date().getDate();
+document.getElementById("quote").innerText=quotes[day%quotes.length];
+
+const start=50.6,target=45;
+
+function saveWeight(){
+ let w=parseFloat(document.getElementById('weight').value);
+ if(!w)return;
+ localStorage.setItem('weight',w);
+ renderWeight();
+}
+
+function renderWeight(){
+ let w=parseFloat(localStorage.getItem('weight')||50.6);
+ let total=start-target;
+ let lost=start-w;
+ let p=Math.max(0,Math.min(100,(lost/total)*100));
+ document.getElementById('bar').style.width=p+'%';
+ document.getElementById('weightText').innerText=
+ 'الوزن الحالي: '+w+' كجم | التقدم: '+p.toFixed(1)+'%';
+}
+
+const tasks=[
+"شرب 2 لتر ماء","الفطار","الغداء","العشاء",
+"20 Squats","15 Glute Bridges","12 Lunges",
+"20 Jumping Jacks","30 ثانية Plank","كارديو"
+];
+
+let htmlTasks='';
+tasks.forEach((t,i)=>{
+ htmlTasks+=`<div class="task"><input type="checkbox" id="t${i}"> ${t}</div>`;
+});
+document.getElementById('tasksContainer').innerHTML=htmlTasks;
+
+function calc(){
+ let done=0;
+ tasks.forEach((t,i)=>{
+  let el=document.getElementById('t'+i);
+  el.checked=localStorage.getItem('task'+i)=='1';
+  el.onchange=()=>{
+   localStorage.setItem('task'+i,el.checked?'1':'0');
+   calc();
+  }
+  if(el.checked)done++;
+ });
+ document.getElementById('dailyPercent').innerText=((done/tasks.length)*100).toFixed(0)+'%';
+}
+renderWeight();
+calc();
+</script>
+
+</body>
+</html>
